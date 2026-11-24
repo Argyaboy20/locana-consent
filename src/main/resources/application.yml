@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/locana}
+    username: ${DATABASE_USER:locana}
+    password: ${DATABASE_PASSWORD:locana}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # skema diatur Flyway, bukan Hibernate auto-ddl
+    properties:
+      hibernate:
+        dialect: org.hibernate.spatial.dialect.postgis.PostgisPG95Dialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+locana:
+  jwt:
+    secret: ${JWT_SECRET}
+    validity-minutes: 1440

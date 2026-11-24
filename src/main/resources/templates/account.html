@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Akun Profil</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/account.css">
+</head>
+<body class="db">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard">Beranda</a>
+      <a href="/map">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="db-wrap ac-wrap">
+    <h1>Akun Profil</h1>
+    <p class="db-sub">Lihat dan ubah informasi akunmu.</p>
+
+    <section class="db-card">
+      <h2>Informasi Akun</h2>
+
+      <div class="ac-photo">
+        <div class="ac-avatar" id="avatar">?</div>
+        <div class="ac-photo-act">
+          <button type="button" class="db-btn db-btn-ghost" id="photoBtn">Ubah Foto</button>
+          <button type="button" class="db-btn db-btn-danger ac-hidden" id="photoDelete">Hapus Foto</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <p class="db-msg" id="photoMsg"></p>
+
+      <form id="profileForm" novalidate>
+        <div class="ac-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" maxlength="30">
+          <span class="ac-hint">3-30 karakter: huruf, angka, dan _</span>
+        </div>
+        <div class="ac-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email">
+        </div>
+        <div class="ac-field">
+          <label for="newPassword">Password baru</label>
+          <input type="password" id="newPassword" autocomplete="new-password" placeholder="Kosongkan jika tidak diganti">
+          <span class="ac-hint">Minimal 8 karakter</span>
+        </div>
+        <div class="ac-field ac-hidden" id="currentWrap">
+          <label for="currentPassword">Password saat ini</label>
+          <input type="password" id="currentPassword" autocomplete="current-password" placeholder="Wajib untuk mengganti email atau password">
+        </div>
+
+        <p class="ac-joined" id="joined"></p>
+
+        <button type="submit" class="db-btn db-btn-primary ac-save" id="saveBtn" disabled>Simpan Perubahan</button>
+        <p class="db-msg" id="saveMsg"></p>
+      </form>
+    </section>
+
+    <div class="ac-bottom">
+      <button type="button" class="db-btn db-btn-ghost" id="logoutAccountBtn">Keluar Akun</button>
+      <button type="button" class="db-btn db-btn-solid-danger" id="deleteOpenBtn">Hapus Akun</button>
+    </div>
+  </main>
+
+  <div class="ac-modal" id="deleteModal">
+    <div class="ac-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <h3 id="deleteTitle">Hapus akun permanen?</h3>
+      <p>Akun, semua izin, permintaan pantau, dan data lokasimu akan dihapus permanen. Untuk konfirmasi, ketik username kamu: <strong id="confirmName"></strong></p>
+      <input type="text" id="confirmInput" placeholder="Ketik username" autocomplete="off">
+      <p class="db-msg err" id="deleteMsg"></p>
+      <div class="ac-actions">
+        <button type="button" class="db-btn db-btn-ghost" id="deleteCancel">Batal</button>
+        <button type="button" class="db-btn db-btn-solid-danger" id="deleteConfirm" disabled>Hapus Permanen</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="db-bottom">
+    <a href="/dashboard">Beranda</a>
+    <a href="/map">Peta</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/account.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

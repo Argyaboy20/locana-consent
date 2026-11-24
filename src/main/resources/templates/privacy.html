@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Kebijakan Privasi</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/system.css">
+</head>
+<body class="db">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard">Beranda</a>
+      <a href="/map">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="db-wrap sy-wrap">
+    <h1>Kebijakan Privasi</h1>
+    <p class="db-sub">Terakhir diperbarui: 24 November 2026</p>
+
+    <section class="db-card sy-card">
+      <h2>Prinsip Dasar</h2>
+      <p>Locana dibuat dengan prinsip izin lebih dulu. Lokasimu tidak bisa dilihat siapa pun kecuali kamu sendiri yang menyetujuinya, dan lokasimu baru dikirim setelah kamu sengaja menekan tombol "Mulai bagikan lokasi saya".</p>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Data yang Kami Simpan</h2>
+      <ul class="sy-list">
+        <li><b>Data akun:</b> username, email, dan password. Password disimpan dalam bentuk hash, bukan teks asli.</li>
+        <li><b>Foto profil:</b> hanya kalau kamu mengunggahnya. Foto dikecilkan di browsermu sebelum dikirim.</li>
+        <li><b>Catatan izin:</b> siapa meminta izin ke siapa, kapan disetujui atau ditolak, durasi izin, dan kapan dicabut.</li>
+        <li><b>Titik lokasi:</b> koordinat, tingkat akurasi, dan waktu. Titik hanya disimpan saat kamu sedang membagikan lokasi <b>dan</b> ada minimal satu pemantau dengan izin aktif. Kalau tidak ada pemantau aktif, lokasimu tidak disimpan maupun diteruskan.</li>
+        <li><b>Token login:</b> disimpan di browsermu (penyimpanan lokal) dan berlaku sekitar 1 hari.</li>
+      </ul>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Siapa yang Bisa Melihat Lokasimu</h2>
+      <p>Hanya pemantau yang kamu setujui dan yang izinnya masih aktif (belum dicabut dan belum kedaluwarsa). Begitu kamu mencabut izin, pemantau itu tidak lagi menerima posisimu.</p>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Lama Penyimpanan</h2>
+      <p>Titik lokasi disimpan paling lama sekitar 24 jam, lalu dihapus otomatis (pembersihan berjalan tiap jam). Titik lokasimu juga langsung dihapus begitu kamu mencabut izin dan tidak ada lagi pemantau aktif.</p>
+      <p>Menghapus akun menghapus permanen akunmu, foto profil, semua izin dan permintaan, serta semua titik lokasimu.</p>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Kendali yang Kamu Miliki</h2>
+      <ul class="sy-list">
+        <li>Menyetujui atau menolak setiap permintaan pantau, dan memilih durasinya.</li>
+        <li>Mencabut izin pemantau kapan saja dari halaman Beranda.</li>
+        <li>Menghentikan pembagian lokasi kapan saja dengan tombol "Berhenti bagikan lokasi" di halaman Peta.</li>
+        <li>Mengubah username, email, password, dan foto profil di halaman Akun Profil.</li>
+        <li>Menghapus akun beserta seluruh datamu di halaman Akun Profil.</li>
+      </ul>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Layanan Pihak Ketiga</h2>
+      <p>Saat membuka halaman Peta, browsermu memuat gambar peta dari OpenStreetMap dan beberapa skrip dari penyedia CDN publik. Permintaan itu membuat alamat IP-mu terlihat oleh penyedia tersebut. Locana tidak mengirim data lokasimu ke layanan pihak ketiga mana pun.</p>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Perubahan Kebijakan</h2>
+      <p>Kebijakan ini bisa diperbarui seiring perkembangan Locana. Tanggal pembaruan terakhir selalu tertera di bagian atas halaman ini.</p>
+    </section>
+  </main>
+
+  <nav class="db-bottom">
+    <a href="/dashboard">Beranda</a>
+    <a href="/map">Peta</a>
+  </nav>
+
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

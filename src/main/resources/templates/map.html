@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Peta</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/map.css">
+</head>
+<body class="db mp">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard">Beranda</a>
+      <a href="/map" class="on">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <div class="mp-stage">
+    <div id="map"></div>
+
+    <aside class="mp-panel" id="panel">
+      <button type="button" class="mp-handle" id="panelToggle">Panel pantauan</button>
+      <div class="mp-body">
+        <section class="mp-sec">
+          <div class="mp-share-row">
+            <div>
+              <strong>Bagikan lokasi saya</strong>
+              <span id="shareStatus">Tidak dibagikan</span>
+            </div>
+            <button type="button" class="db-btn db-btn-primary" id="shareToggleBtn">Mulai bagikan</button>
+          </div>
+          <p class="db-msg err" id="shareMsg"></p>
+          <p class="mp-note">Lokasimu hanya diteruskan kalau ada pemantau dengan izin aktif.</p>
+        </section>
+
+        <section class="mp-sec">
+          <h2>Yang Saya Pantau</h2>
+          <ul id="targetList" class="db-list"><li class="db-empty">Memuat...</li></ul>
+        </section>
+
+        <section class="mp-sec mp-hidden" id="detail">
+          <h2>Detail Pelacakan</h2>
+          <dl class="mp-detail">
+            <div><dt>Nama</dt><dd id="dName">-</dd></div>
+            <div><dt>Status</dt><dd id="dStatus">-</dd></div>
+            <div><dt>Update terakhir</dt><dd id="dTime">-</dd></div>
+            <div><dt>Koordinat</dt><dd id="dCoord">-</dd></div>
+          </dl>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="db-bottom">
+    <a href="/dashboard">Beranda</a>
+    <a href="/map" class="on">Peta</a>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

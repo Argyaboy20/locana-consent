@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Masuk</title>
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="au">
+
+  <section class="au-brand">
+    <svg class="au-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    <h2>LOCANA</h2>
+    <p>Berbagi lokasi live, hanya dengan izin yang kamu setujui.</p>
+  </section>
+
+  <section class="au-panel">
+    <div class="au-card">
+      <a class="au-top" href="/">
+        <svg class="au-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>Locana</span>
+      </a>
+      <h1>MASUK</h1>
+      <p class="au-sub">Selamat datang kembali</p>
+
+      <form id="loginForm">
+        <div class="au-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input type="text" id="username" placeholder="Username" autocomplete="username" required>
+        </div>
+        <div class="au-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="button" class="au-eye" id="togglePw">Lihat</button>
+        </div>
+        <button type="submit" class="au-btn" id="submitBtn">MASUK</button>
+      </form>
+
+      <p id="errorMsg" class="au-error"></p>
+      <p class="au-alt">Belum punya akun? <a href="/register">Daftar</a></p>
+      <a class="au-back" href="/">Kembali ke beranda</a>
+    </div>
+  </section>
+
+  <script>
+    const pw = document.getElementById('password');
+    const toggle = document.getElementById('togglePw');
+    toggle.addEventListener('click', () => {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'Sembunyi' : 'Lihat';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('errorMsg');
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'MEMPROSES...';
+      try {
+        const username = document.getElementById('username').value;
+        const password = pw.value;
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (!res.ok) {
+          err.textContent = 'Username atau password salah';
+          return;
+        }
+        const data = await res.json();
+        localStorage.setItem('locana_token', data.token);
+        localStorage.setItem('locana_userId', data.userId);
+        window.location.href = '/dashboard';
+      } catch (ex) {
+        err.textContent = 'Tidak bisa terhubung ke server. Coba lagi.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'MASUK';
+      }
+    });
+  </script>
+</body>
+</html>

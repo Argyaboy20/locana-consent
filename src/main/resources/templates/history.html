@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Riwayat</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/history.css">
+</head>
+<body class="db">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard">Beranda</a>
+      <a href="/map">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="db-wrap">
+    <h1>Riwayat</h1>
+    <p class="db-sub">Catatan permintaan dan izin pemantauan yang melibatkan akunmu (100 kejadian terakhir).</p>
+
+    <section class="db-card">
+      <div class="history-tabs">
+        <button type="button" class="active" data-filter="ALL">Semua</button>
+        <button type="button" data-filter="OUT">Saya memantau</button>
+        <button type="button" data-filter="IN">Memantau saya</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <div id="historyEmpty" class="history-empty" hidden>
+        <b>Belum Ada Riwayat</b>
+        <p>Permintaan dan izin pemantauan akan muncul di sini.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="db-bottom">
+    <a href="/dashboard">Beranda</a>
+    <a href="/map">Peta</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

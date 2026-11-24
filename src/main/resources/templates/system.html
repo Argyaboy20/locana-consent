@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Informasi Sistem</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/system.css">
+</head>
+<body class="db">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard">Beranda</a>
+      <a href="/map">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="db-wrap sy-wrap">
+    <h1>Informasi Sistem</h1>
+    <p class="db-sub">Cara kerja Locana dan hal yang perlu kamu ketahui.</p>
+
+    <section class="db-card sy-card">
+      <h2>Tentang Locana</h2>
+      <p>Locana adalah aplikasi berbagi lokasi berbasis izin (consent). Lokasi seseorang hanya bisa dilihat setelah orang itu sendiri menyetujui, dan persetujuan itu bisa dibatasi durasinya atau dicabut kapan saja.</p>
+      <p>Posisi berasal dari perangkat pemilik lokasi sendiri lewat browser. Locana tidak melacak lewat nomor telepon atau jaringan operator.</p>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Cara Kerja</h2>
+      <ol class="sy-steps">
+        <li><b>Minta izin.</b> Pemantau mengirim permintaan lewat username pemilik lokasi.</li>
+        <li><b>Setujui.</b> Pemilik memilih durasi (1 jam, 8 jam, 24 jam, atau sampai dicabut), atau menolak.</li>
+        <li><b>Bagikan lokasi.</b> Pemilik menekan tombol "Mulai bagikan lokasi saya" di halaman Peta. Tanpa tombol ini, lokasi tidak dikirim.</li>
+        <li><b>Pantau.</b> Selama izin aktif, pemantau melihat posisi pemilik bergerak langsung di peta.</li>
+        <li><b>Cabut.</b> Pemilik bisa mencabut izin kapan saja. Pemantau langsung kehilangan akses.</li>
+      </ol>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Hal yang Perlu Diketahui</h2>
+      <ul class="sy-list">
+        <li><b>Akurasi bergantung perangkat.</b> HP memakai GPS dan hasilnya akurat. Laptop biasanya menebak lewat sinyal WiFi, jadi posisi bisa meleset jauh dari lokasi sebenarnya.</li>
+        <li><b>Butuh izin lokasi browser.</b> Browser akan meminta izin saat pertama kali berbagi lokasi. Kalau ditolak, lokasi tidak bisa dikirim.</li>
+        <li><b>Hanya berjalan saat Locana terbuka.</b> Pengiriman lokasi dilakukan oleh browser, jadi berhenti kalau tab atau browser ditutup.</li>
+        <li><b>Permintaan kedaluwarsa.</b> Permintaan pantau yang tidak dijawab dalam 24 jam otomatis tidak berlaku.</li>
+        <li><b>Sesi login 1 hari.</b> Setelah itu kamu perlu masuk lagi.</li>
+      </ul>
+    </section>
+
+    <section class="db-card sy-card">
+      <h2>Teknologi</h2>
+      <dl class="sy-dl">
+        <div class="sy-row"><dt>Server</dt><dd>Java dengan Spring Boot</dd></div>
+        <div class="sy-row"><dt>Database</dt><dd>PostgreSQL dengan PostGIS</dd></div>
+        <div class="sy-row"><dt>Pembaruan langsung</dt><dd>WebSocket (STOMP)</dd></div>
+        <div class="sy-row"><dt>Peta</dt><dd>Leaflet dengan data OpenStreetMap</dd></div>
+        <div class="sy-row"><dt>Keamanan akun</dt><dd>Login berbasis token (JWT), password disimpan dalam bentuk hash (BCrypt)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <nav class="db-bottom">
+    <a href="/dashboard">Beranda</a>
+    <a href="/map">Peta</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

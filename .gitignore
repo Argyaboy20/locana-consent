@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+.fly/
+.env.*
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+HELP.md

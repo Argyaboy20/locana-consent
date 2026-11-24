@@ -1,0 +1,36 @@
+/* Tombol ikon menu di header */
+.mn-btn { margin-left: auto; flex: none; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 2px solid rgba(255, 255, 255, .6); border-radius: 50%; background: transparent; cursor: pointer; }
+.mn-btn:hover { background: rgba(255, 255, 255, .18); }
+.mn-btn svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+
+html.mn-lock { overflow: hidden; }
+
+/* Latar gelap */
+.mn-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .5); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.mn-overlay.mn-show { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+
+/* Panel: masuk dari kanan ke kiri */
+.mn-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 101; width: min(300px, 85vw); display: flex; flex-direction: column; background: #fff; color: #1e293b; box-shadow: -8px 0 32px rgba(0, 0, 0, .2); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transform: translateX(100%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+.mn-panel * { box-sizing: border-box; }
+.mn-panel.mn-show { transform: translateX(0); visibility: visible; transition: transform .3s ease; }
+
+.mn-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 14px 20px; background: linear-gradient(90deg, #3f7de0, #6a5de8); color: #fff; font-size: 18px; font-weight: 700; }
+.mn-close { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: rgba(255, 255, 255, .18); cursor: pointer; }
+.mn-close svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+
+.mn-list { display: grid; gap: 4px; padding: 12px; }
+.mn-item { display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-radius: 12px; color: #1e293b; font-size: 15px; font-weight: 600; text-decoration: none; }
+.mn-item svg { width: 22px; height: 22px; fill: none; stroke: #4f46e5; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mn-item:hover, .mn-item.on { background: #eef2ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-overlay, .mn-panel { transition: none; }
+}
+
+/* Penanda "Lokasi dibagikan" (disuntik share.js ke header) */
+.sh-pill { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, .6); border-radius: 999px; background: rgba(255, 255, 255, .15); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sh-pill + .mn-btn { margin-left: 0; }
+.sh-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: sh-blink 1.4s ease-in-out infinite; }
+@keyframes sh-blink { 50% { opacity: .35; } }
+@media (max-width: 520px) { .sh-txt { display: none; } .sh-pill { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .sh-dot { animation: none; } }

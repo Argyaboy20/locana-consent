@@ -1,0 +1,21 @@
+.sy-wrap { max-width: 720px; }
+.sy-card + .sy-card { margin-top: 16px; }
+.sy-card p { margin: 0 0 10px; color: #475569; font-size: 14px; line-height: 1.7; }
+.sy-card p:last-child { margin-bottom: 0; }
+
+.sy-steps, .sy-list { margin: 0; padding-left: 20px; color: #475569; font-size: 14px; line-height: 1.7; }
+.sy-steps li, .sy-list li { display: list-item; margin-bottom: 8px; padding: 0; background: none; }
+.sy-steps li::marker { font-weight: 700; color: #4f46e5; }
+.sy-list li::marker { color: #6a5de8; }
+.sy-steps b, .sy-list b { color: #1e293b; }
+
+.sy-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef2ff; font-size: 14px; }
+.sy-row:last-child { border-bottom: none; }
+.sy-row dt { flex: none; width: 150px; font-weight: 600; color: #1e293b; }
+.sy-row dd { margin: 0; color: #475569; }
+.sy-dl { margin: 0; }
+
+@media (max-width: 520px) {
+  .sy-row { flex-direction: column; gap: 2px; }
+  .sy-row dt { width: auto; }
+}

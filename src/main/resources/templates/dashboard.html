@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locana - Beranda</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/menu.css">
+</head>
+<body class="db">
+
+  <header class="db-head">
+    <a class="db-brand" href="/dashboard">
+      <svg class="db-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Locana</span>
+    </a>
+    <nav class="db-links">
+      <a href="/dashboard" class="on">Beranda</a>
+      <a href="/map">Peta</a>
+    </nav>
+    <button type="button" class="mn-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="db-wrap">
+    <h1>Beranda</h1>
+    <p class="db-sub">Kelola siapa yang boleh memantau lokasimu dan siapa yang bisa kamu pantau.</p>
+
+    <div class="db-stats">
+      <div class="db-stat"><b id="statWatching">0</b><span>Memantau saya</span></div>
+      <div class="db-stat"><b id="statICanWatch">0</b><span>Saya pantau</span></div>
+      <div class="db-stat"><b id="statIncoming">0</b><span>Permintaan masuk</span></div>
+    </div>
+
+    <div class="db-grid">
+      <div class="db-col">
+        <section class="db-card">
+          <h2>Minta Pantau</h2>
+          <form id="requestForm" class="db-form">
+            <input type="text" id="targetUsername" placeholder="Username orang yang ingin dipantau" required>
+            <button type="submit" class="db-btn db-btn-primary" id="requestBtn">Kirim</button>
+          </form>
+          <p id="requestMsg" class="db-msg"></p>
+        </section>
+
+        <section class="db-card">
+          <h2>Permintaan Masuk <span class="db-pill" id="incomingCount">0</span></h2>
+          <ul id="incomingRequests" class="db-list"><li class="db-empty">Tidak ada permintaan baru</li></ul>
+        </section>
+      </div>
+
+      <div class="db-col">
+        <section class="db-card">
+          <h2>Yang Memantau Saya</h2>
+          <ul id="watchingMeList" class="db-list"><li class="db-empty">Memuat...</li></ul>
+        </section>
+
+        <section class="db-card">
+          <h2>Yang Saya Pantau</h2>
+          <ul id="iCanWatchList" class="db-list"><li class="db-empty">Memuat...</li></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="db-bottom">
+    <a href="/dashboard" class="on">Beranda</a>
+    <a href="/map">Peta</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/share.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>
